@@ -17,4 +17,4 @@ cat $DIR/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh.zip.p
 
 unzip -o /tmp/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh.zip -d /tmp
 sudo sh /tmp/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh
-/opt/st/stm32cubeclt_${VERSION}/STM32CubeCLT_metadata.sh
+/opt/st/stm32cubeclt_${VERSION}/STM32CubeCLT_metadata.sh -j | jq -r 'to_entries[] | "export \(.key)=\(.value)"'
