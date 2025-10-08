@@ -10,6 +10,7 @@ DATE=20250729_1159
 ARCH=amd64
 
 # split -b 100m st-stm32cubeclt_1.19.0_25876_20250729_1159_amd64.deb_bundle.sh.zip st-stm32cubeclt_1.19.0_25876_20250729_1159_amd64.deb_bundle.sh.zip.part_
+git lfs pull
 cat $DIR/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh.zip.part_* > /tmp/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh.zip
 
 unzip -o /tmp/st-stm32cubeclt_${VERSION}_${BUILD}_${DATE}_${ARCH}.deb_bundle.sh.zip -d /tmp
