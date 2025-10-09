@@ -1,0 +1,3 @@
+VERSION=1.19.0
+# The -r option prevents jq from escaping characters like backslashes.
+/opt/st/stm32cubeclt_${VERSION}/STM32CubeCLT_metadata.sh -j | jq -r 'to_entries | map(.key |= gsub("[^A-Za-z0-9_]"; "_")) | map(select(.value | test("/bin$"))) | from_entries | to_entries[] | "export \(.key)=\(.value)"'
