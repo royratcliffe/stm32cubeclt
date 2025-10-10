@@ -5,7 +5,13 @@ VERSION=1.19.0
 /opt/st/stm32cubeclt_${VERSION}/STM32CubeCLT_metadata.sh -j | jq -r '
     to_entries |
     map(.key |= gsub("[^A-Za-z0-9_]"; "_")) |
-    map(select(.value | test("/bin$"))) |
     from_entries |
     to_entries[] |
     "export \(.key)=\(.value)"'
+/opt/st/stm32cubeclt_${VERSION}/STM32CubeCLT_metadata.sh -j | jq -r '
+    to_entries |
+    map(.key |= gsub("[^A-Za-z0-9_]"; "_")) |
+    map(select(.value | test("/bin$"))) |
+    from_entries |
+    to_entries[] |
+    "\(.value)"' | paste -sd: - | awk '{print "export PATH="$0":$PATH"}'
