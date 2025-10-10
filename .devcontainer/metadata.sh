@@ -14,4 +14,4 @@ VERSION=1.19.0
     map(select(.value | test("/bin$"))) |
     from_entries |
     to_entries[] |
-    "\(.value)"' | paste -sd: - | awk '{print "export PATH="$0":$PATH"}'
+    .value' | paste -sd: - | awk '{print "export PATH="$0":$PATH"}'
