@@ -10,7 +10,7 @@
 		"ghcr.io/devcontainers-extra/features/apt-get-packages:1": {
 			"packages": "git-lfs,libusb-1.0-0,udev"
 		}
-	},
+	}
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
